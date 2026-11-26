@@ -3,27 +3,42 @@ import connectDB from "@/lib/db";
 import User from "@/models/User";
 import { verifyToken } from "@/lib/auth";
 
+// Prevent static prerendering
+export const dynamic = "force-dynamic";
+
 export async function GET(request: Request) {
   try {
+    // Get authorization header
     const authHeader = request.headers.get("authorization");
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return NextResponse.json(
-        { success: false, message: "Authorization token required" },
+        {
+          success: false,
+          message: "Authorization token required",
+        },
         { status: 401 }
       );
     }
 
+    // Extract token
     const token = authHeader.split(" ")[1];
+
+    // Verify JWT token
     const decoded = verifyToken(token);
 
+    // Connect MongoDB
     await connectDB();
 
+    // Find user
     const user = await User.findById(decoded.userId).select("-password");
 
     if (!user) {
       return NextResponse.json(
-        { success: false, message: "User not found" },
+        {
+          success: false,
+          message: "User not found",
+        },
         { status: 404 }
       );
     }
@@ -40,7 +55,10 @@ export async function GET(request: Request) {
     console.error("Auth/me Error:", error);
 
     return NextResponse.json(
-      { success: false, message: "Invalid or expired token" },
+      {
+        success: false,
+        message: "Invalid or expired token",
+      },
       { status: 401 }
     );
   }
