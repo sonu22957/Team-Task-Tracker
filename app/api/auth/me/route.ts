@@ -1,13 +1,13 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import connectDB from "@/lib/db";
 import User from "@/models/User";
 import { verifyToken } from "@/lib/auth";
 
-// Prevent static prerendering
-export const dynamic = "force-dynamic";
-
 export async function GET(request: Request) {
   try {
+    // Wait for a real request before accessing request headers
+    await connection();
+
     // Get authorization header
     const authHeader = request.headers.get("authorization");
 
