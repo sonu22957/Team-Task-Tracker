@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Task Tracker
 
-## Getting Started
+A full-stack Team Task Management application built with Next.js, TypeScript, MongoDB and Tailwind CSS.
 
-First, run the development server:
+Team Task Tracker helps users create teams, manage team members and organize tasks in one place.
+
+## 🚀 Features
+
+- User Registration and Login
+- JWT Authentication
+- Secure User Profile
+- Create and Manage Teams
+- Add Members to Teams
+- View Team Members
+- Task Management APIs (Create, Read, Update and Delete)
+- Dashboard with Team Statistics
+- Responsive User Interface
+- MongoDB Database Integration
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
+
+**Backend:**
+- Next.js API Routes
+- Node.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+
+**Tools:**
+- Git & GitHub
+- Postman
+- VS Code
+
+## 📁 Project Structure
+
+```text
+team-task-tracker/
+│
+├── app/
+│   ├── api/
+│   │   ├── auth/
+│   │   ├── teams/
+│   │   └── user/
+│   │
+│   ├── dashboard/
+│   ├── login/
+│   ├── register/
+│   └── teams/
+│
+├── lib/
+│   ├── auth.ts
+│   └── db.ts
+│
+├── models/
+│   ├── User.ts
+│   ├── Team.ts
+│   └── Task.ts
+│
+├── public/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open Project Folder
+
+```bash
+cd team-task-tracker
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Replace the placeholder values with your actual MongoDB connection string and a strong secret key.
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔐 Authentication
 
-## Learn More
+The application uses JWT-based authentication.
 
-To learn more about Next.js, take a look at the following resources:
+Users can:
+- Register a new account.
+- Login with email and password.
+- Access protected APIs using a Bearer Token.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧪 API Testing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+APIs can be tested using Postman.
 
-## Deploy on Vercel
+Authentication:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- POST `/api/auth/register`
+- POST `/api/auth/login`
+- GET `/api/auth/me`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Teams:
+
+- POST `/api/teams`
+- GET `/api/teams`
+
+Team Members:
+
+- POST `/api/teams/[teamId]/members`
+- GET `/api/teams/[teamId]/members`
+
+Tasks:
+
+- POST `/api/teams/[teamId]/tasks`
+- GET `/api/teams/[teamId]/tasks`
+- GET `/api/teams/[teamId]/tasks/[taskId]`
+- PATCH `/api/teams/[teamId]/tasks/[taskId]`
+- DELETE `/api/teams/[teamId]/tasks/[taskId]`
+
+## 🔒 Security
+
+- Environment variables are kept private.
+- JWT authentication protects private APIs.
+- Passwords should be securely hashed.
+- Never upload `.env` or `.env.local` files to GitHub.
+
+## 👨‍💻 Author
+
+**Sonu Pandit**
+
+- GitHub: https://github.com/sonu22957
+
+## 📄 License
+
+This project is created for learning and portfolio purposes.
