@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/db";
-import User from "@/models/User";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import connectDB from "@/lib/db";
+import User from "@/models/User";
 
 export async function POST(request: Request) {
   try {
@@ -11,7 +11,6 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { email, password } = body;
 
-    // ── Validation ──────────────────────────────────────────
     if (!email || !password) {
       return NextResponse.json(
         { success: false, message: "Email and password are required" },
@@ -19,7 +18,13 @@ export async function POST(request: Request) {
       );
     }
 
-    // ── Find user ────────────────────────────────────────────
+    if (typeof email !== "string" || typeof password !== "string") {
+      return NextResponse.json(
+        { success: false, message: "Invalid email or password" },
+        { status: 400 }
+      );
+    }
+
     const normalizedEmail = email.toLowerCase().trim();
     const user = await User.findOne({ email: normalizedEmail });
 
@@ -30,7 +35,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // ── Verify password ──────────────────────────────────────
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
@@ -40,7 +44,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // ── Sign JWT ─────────────────────────────────────────────
     const secret = process.env.JWT_SECRET;
     if (!secret) {
       throw new Error("JWT_SECRET is missing");
